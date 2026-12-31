@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Gift for Isah & Piya</title>
+<style>
+:root{--pink:#ffd6e7;--rose:#ff8fba;--deep:#b94e7b;--cream:#fff9fc;--lilac:#eadfff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:#75435b;background:radial-gradient(circle at 15% 15%,#fff 0 3px,transparent 4px),linear-gradient(145deg,#ffe5ef,#f7eaff 55%,#fff1f7);background-size:38px 38px,cover;overflow-x:hidden}
+main{width:min(92%,520px);margin:0 auto;padding:34px 0 50px;text-align:center}
+.sparkle{font-size:22px;letter-spacing:12px;color:#e88db2}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,8vw,3rem);line-height:1.1;margin:14px 0 8px;color:#bd5d88}
+.subtitle{font-size:1rem;line-height:1.6;margin:0 auto 24px;max-width:390px}
+.panel{background:#ffffffd9;border:2px solid #fff;border-radius:28px;padding:25px 20px;box-shadow:0 15px 40px #bd6c9322}
+.envelope-wrap{padding:22px 0 8px}
+.envelope{position:relative;margin:12px auto 18px;width:210px;height:145px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 8px #b94e7b25);transition:transform .2s}
+.envelope:hover{transform:translateY(-4px) rotate(-1deg)}
+.env-body{position:absolute;inset:25px 0 0;background:#ff9fc4;border-radius:8px 8px 14px 14px;overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.env-body:before{left:0;border-width:0 0 120px 110px;border-color:transparent transparent #ffb8d2 transparent}
+.env-body:after{right:0;border-width:0 110px 120px 0;border-color:transparent transparent #ffd0e1 transparent}
+.flap{position:absolute;top:25px;left:0;width:0;height:0;border-left:105px solid transparent;border-right:105px solid transparent;border-top:80px solid #f77eac;transform-origin:top;transition:transform .55s;z-index:3}
+.seal{position:absolute;z-index:4;left:85px;top:78px;font-size:38px;transition:opacity .2s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.hint{font-size:.9rem;color:#a45c7b}
+button.action{border:0;border-radius:999px;background:#e978a7;color:white;padding:13px 22px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 14px #e978a744;margin-top:12px}
+button.action:active{transform:scale(.98)}
+.hidden{display:none}
+.letter{margin-top:18px;text-align:left;background:#fffafd;border:1px dashed #eea4c2;border-radius:20px;padding:20px;line-height:1.75;animation:pop .35s ease}
+.letter h2{text-align:center;font-family:Georgia,serif;color:#c65e8b;margin:0 0 12px}
+.letter p{margin:10px 0}
+.next{display:flex;justify-content:center}
+.memories{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.memory{background:#fff0f6;border-radius:16px;padding:16px 8px;font-size:.92rem}
+.footer{font-family:Georgia,serif;color:#c05d89;font-size:1.15rem;margin-top:18px}
+.hearts{font-size:22px;margin:12px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:380px){main{padding-top:22px}.panel{padding:20px 14px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sparkle">✦ ♡ ✦</div>
+  <h1>A Little Gift<br>for Isah &amp; Piya</h1>
+  <p class="subtitle">A tiny surprise for two lovely people I’m happy to know, even from miles away. 🎀</p>
+  <section class="panel" id="start">
+    <div class="envelope-wrap">
+      <div style="font-size:42px">💌</div>
+      <button class="envelope" id="env" aria-label="Buka amplop" onclick="openLetter()">
+        <span class="env-body"></span><span class="flap"></span><span class="seal">💗</span>
+      </button>
+      <div class="hint">psst... tap the envelope to open ♡</div>
+    </div>
+    <button class="action" onclick="openLetter()">Open your little gift</button>
+  </section>
+  <section class="panel hidden" id="gift">
+    <div class="hearts">🎀 💗 🧸 💗 🎀</div>
+    <div class="letter">
+      <h2>Dear Isah &amp; Piya,</h2>
+      <p>Happy New Year 2027! 🥳💗</p>
+      <p>Walaupun kita dipertemukan lewat dunia virtual dan mungkin belum bisa sering bertemu secara langsung, aku senang banget bisa kenal kalian. Terima kasih sudah menjadi bagian kecil yang menyenangkan dalam hari-hariku.</p>
+      <p>Semoga di tahun yang baru ini, banyak hal baik datang ke hidup kalian. Semoga semua yang sedang kalian usahakan dimudahkan, doa-doa baik satu per satu terkabul, dan hari-hari kalian dipenuhi lebih banyak tawa daripada air mata.</p>
+      <p>Semoga pertemanan kita tetap hangat, makin banyak cerita yang bisa dibagi, dan makin banyak kenangan lucu yang nanti bisa kita ingat bareng-bareng. Jarak boleh jauh, tapi semoga kita tetap dekat dalam cerita. 🫶🏻</p>
+      <p>Thank you for existing in my little virtual world. Stay happy, stay healthy, and never forget that you both deserve so many good things.</p>
+      <p style="text-align:right">With lots of love,<br><b>Your virtual bestie ♡</b></p>
+    </div>
+    <div class="next"><button class="action" onclick="showMemories()">One more thing... ✨</button></div>
+  </section>
+  <section class="panel hidden" id="last">
+    <div class="sparkle">✧ little wishes ✧</div>
+    <h2 style="font-family:Georgia,serif;color:#bd5d88">For our friendship ♡</h2>
+    <div class="memories">
+      <div class="memory">🌷 More laughter</div>
+      <div class="memory">🧁 More silly talks</div>
+      <div class="memory">💌 More little updates</div>
+      <div class="memory">🌙 More memories together</div>
+    </div>
+    <p>Here’s to another year of friendship, even through a screen. Love you both! 💗</p>
+    <div class="hearts">♡ ♡ ♡</div>
+    <button class="action" onclick="location.reload()">Read it again ↻</button>
+  </section>
+  <div class="footer">made with ♡ just for you two</div>
+</main>
+<script>
+function openLetter(){
+ document.getElementById('env').classList.add('open');
+ document.getElementById('start').classList.add('hidden');
+ document.getElementById('gift').classList.remove('hidden');
+}
+function showMemories(){
+ document.getElementById('gift').classList.add('hidden');
+ document.getElementById('last').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
