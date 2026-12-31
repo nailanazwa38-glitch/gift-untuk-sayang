@@ -1,94 +1,211 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favorite Person ❤️</title>
+<meta name="theme-color" content="#b9dcf8">
+<title>A Little Universe for Sayangku 🩵</title>
 <style>
+:root{--navy:#244b70;--blue:#6c9fc8;--pale:#eaf5ff;--white:#fff;--pink:#f5cfe0}
 *{box-sizing:border-box}
-body{
- margin:0;
- min-height:100vh;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#ffdce8,#fff0f5,#f8c8dc);
- color:#8d3457;
- text-align:center;
- overflow-x:hidden;
-}
-.container{
- padding:55px 22px;
- max-width:600px;
- margin:auto;
-}
-.heart{font-size:65px;animation:beat 1s infinite}
-@keyframes beat{50%{transform:scale(1.2)}}
-h1{font-size:32px}
-p{line-height:1.8;font-size:17px}
-.card{
- background:#ffffffd9;
- padding:27px;
- border-radius:25px;
- box-shadow:0 8px 30px #b75b7b30;
- margin-top:25px;
-}
-button{
- background:#d85b87;
- color:white;
- border:0;
- padding:15px 25px;
- border-radius:30px;
- font-size:16px;
- margin-top:20px;
- cursor:pointer;
-}
-#surprise{display:none;margin-top:25px}
-footer{margin-top:45px;font-size:14px}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--navy);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(160deg,#dff0ff 0%,#f4f9ff 45%,#d8eaff 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1.3px,transparent 1.3px);background-size:28px 28px;z-index:-1}
+.stars span{position:fixed;color:#fff;opacity:.8;animation:twinkle 3s infinite ease-in-out;pointer-events:none;z-index:0}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes pulse{50%{transform:scale(1.13)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.wrap{width:min(760px,92%);margin:auto;position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:45px 0}
+.hero-card,.paper,.letter-card{background:#ffffffd9;border:1px solid #fff;border-radius:28px;box-shadow:0 18px 55px #507ca51c;backdrop-filter:blur(8px)}
+.hero-card{padding:42px 25px;width:100%;animation:rise 1s ease}
+.moon{font-size:54px;display:block;animation:float 4s infinite ease-in-out}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#7099bd}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.12;margin:15px 0;color:#315d83}
+h2{color:#315d83;font-size:clamp(25px,6vw,34px);margin:0 0 15px}
+h3{color:#426f96;margin:0 0 12px;font-size:22px}
+p{font-size:17px;line-height:1.9;margin:12px 0}
+.sub{font:15px/1.8 Arial,sans-serif;color:#6385a4}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(135deg,#659bc8,#8bbbe0);color:white;font-size:15px;cursor:pointer;box-shadow:0 8px 18px #5e91bd35;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button:focus-visible{outline:3px solid #315d83;outline-offset:3px}
+section.chapter{padding:45px 0;scroll-margin-top:18px}
+.paper{padding:clamp(23px,5vw,40px);animation:rise .7s ease}
+.number{display:inline-block;background:#e4f1fc;color:#5b88b0;border-radius:999px;padding:7px 13px;font:12px Arial,sans-serif;letter-spacing:1px;margin-bottom:15px}
+.quote{border-left:3px solid #a9cce9;padding:4px 0 4px 17px;color:#557c9f;font-style:italic;margin:20px 0}
+.divider{text-align:center;color:#9bbbd8;letter-spacing:9px;margin:22px 0}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.reason{background:#f0f7fe;border:1px solid #e2effa;border-radius:18px;padding:17px;text-align:left}
+.reason b{display:block;color:#47769e;margin-bottom:6px}
+.reason span{font:14px/1.6 Arial,sans-serif;color:#6989a6}
+.letter-list{display:grid;gap:12px;margin-top:20px}
+.letter-btn{width:100%;border-radius:18px;text-align:left;background:#eff7ff;color:#416b91;box-shadow:none;border:1px solid #deecf8;padding:17px 18px;font-family:Georgia,serif}
+.letter-btn small{display:block;font:12px Arial,sans-serif;color:#7e9bb6;margin-top:5px}
+.letter-content{display:none;background:#f8fbff;border-radius:18px;padding:20px;margin-top:9px;border:1px dashed #b8d3eb}
+.letter-content.open{display:block;animation:rise .35s ease}
+.final{background:linear-gradient(145deg,#e4f2ff,#fff);text-align:center}
+footer{text-align:center;padding:35px 10px 55px;color:#7899b7;font:13px Arial,sans-serif}
+.hidden{display:none}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero-card{padding:34px 20px}p{font-size:16px}.paper{border-radius:23px}}
 </style>
 </head>
 <body>
-<div class="container">
-<div class="heart">❤️</div>
-<h1>Hai, Sayangkuu!</h1>
-<p>Ada sesuatu kecil yang ingin aku kasih buat seseorang yang spesial.</p>
+<div class="stars" aria-hidden="true">
+<span style="left:8%;top:12%">✦</span><span style="left:87%;top:18%;animation-delay:1s">✧</span>
+<span style="left:16%;top:48%;animation-delay:2s">✧</span><span style="left:91%;top:67%;animation-delay:.5s">✦</span>
+<span style="left:7%;top:83%;animation-delay:1.5s">✦</span><span style="left:72%;top:8%;animation-delay:2.5s">✧</span>
+</div>
+<header class="hero">
+<div class="wrap">
+<div class="hero-card">
+<span class="moon">🌙</span>
+<div class="eyebrow">a little universe made with love</div>
+<h1>For My<br>Sayangku 🩵</h1>
+<p class="sub">Ada sesuatu yang ingin Awa sampaikan.<br>Bukan hadiah yang bisa dibungkus, tapi kumpulan kata dari hati.</p>
+<p style="font-size:25px">♡ ✧ ♡</p>
+<button onclick="document.getElementById('chapter1').scrollIntoView({behavior:'smooth'})">Mulai perjalanan kita ✨</button>
+<p class="sub" style="font-size:12px;margin-top:22px">dibuat khusus untuk seseorang yang istimewa</p>
+</div>
+</div>
+</header>
 
-<div class="card">
-<h2>For Bang Iki 🤍</h2>
-<p>
-Mungkin ini bukan hadiah yang besar,
-tapi aku bikin ini dengan penuh rasa sayang.
-</p>
-<p>
-Terima kasih sudah hadir di hidup aku.
-Terima kasih sudah berusaha, bertahan,
-dan tetap menjadi seseorang yang berarti.
-</p>
-<p>
-Aku tahu hari-hari abang nggak selalu mudah.
-Jangan lupa istirahat ya, sayang.
-Abang juga pantas disayang dan diperhatikan.
-</p>
-<button onclick="showLove()">Buka surat kecilku 💌</button>
+<main class="wrap">
+<section class="chapter" id="chapter1"><div class="paper">
+<span class="number">01 — A LITTLE HELLO</span>
+<h2>Hai, sayangku...</h2>
+<p>Kalau sayang sedang membaca ini, berarti sayang sudah sampai di sebuah tempat kecil yang Awa siapkan khusus untuk sayang. Mungkin kelihatannya sederhana, hanya halaman dengan warna biru dan beberapa tulisan. Tapi di balik setiap kata yang ada di sini, ada seseorang yang benar-benar ingin menyampaikan rasa sayangnya.</p>
+<p>Awa mungkin nggak selalu pandai merangkai kata. Kadang Awa bingung harus mulai cerita dari mana, kadang terlalu banyak yang ingin disampaikan sampai akhirnya cuma bisa bilang, “sayanggg”. Tapi kali ini Awa mau mencoba menuliskan semuanya, supaya sayang bisa membaca pelan-pelan kapan pun sayang mau.</p>
+<p>Anggap saja halaman ini seperti tempat kecil untuk berhenti sebentar dari ramainya dunia. Di sini sayang nggak perlu buru-buru, nggak perlu terlihat kuat, dan nggak perlu memikirkan pekerjaan dulu. Untuk beberapa menit, semoga abang bisa merasa disayang.</p>
+<div class="quote">“Untuk seseorang yang mungkin nggak selalu sadar betapa berharganya dirinya di mata Awa.”</div>
+<p class="center">Terima kasih sudah membuka hadiah kecil ini. 🩵</p>
+</div></section>
 
-<div id="surprise">
-<h2> I LOVE YOU! ❤️</h2>
-<p>
-Kalau suatu hari dunia terasa berat,
-ingat ya, ada aku yang selalu ingin
-mendengarkan cerita abang.
-</p>
-<p>
-Semoga suatu hari nanti kita bisa
-membaca ini sambil duduk berdua.
-</p>
-<h2>With love, Awa 💗</h2>
+<section class="chapter"><div class="paper">
+<span class="number">02 — WHY YOU MATTER</span>
+<h2>Kenapa sayang berarti?</h2>
+<p>Awa nggak ingin bilang bahwa abang harus selalu sempurna. Awa juga nggak mencari seseorang yang setiap hari selalu punya jawaban untuk semuanya. Buat Awa, abang tetap manusia yang bisa lelah, bisa salah, bisa bingung, dan punya hari-hari yang nggak mudah.</p>
+<p>Yang membuat sayang berarti bukan karena abang harus selalu melakukan hal besar. Ada hal-hal sederhana yang justru tinggal lama di ingatan Awa: ketika abang menyempatkan diri memberi kabar, ketika abang bertanya apakah Awa baik-baik saja, ketika abang mengingat hal kecil yang pernah Awa ceritakan, atau ketika abang tetap berusaha hadir meski hari abang sedang padat.</p>
+<p>Awa menghargai usaha-usaha itu. Mungkin nggak semuanya terlihat besar dari sisi abang, tapi Awa tahu perhatian sering hadir dalam bentuk yang sederhana. Awa ingin abang tahu bahwa usaha sayang nggak harus selalu sempurna untuk bisa dihargai.</p>
+<p>Dan kalau suatu hari sayang merasa belum menjadi versi terbaik dari diri sayang, jangan buru-buru menganggap diri sayang gagal. Proses juga layak dihargai, sayang.</p>
+<div class="divider">✧ ♡ ✧</div>
+<p class="center"><b>Abang berharga bukan hanya karena apa yang bisa abang berikan, tapi juga karena diri abang sendiri.</b></p>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">03 — LITTLE THINGS I LOVE</span>
+<h2>Hal-hal kecil yang Awa suka</h2>
+<p>Ada banyak hal sederhana yang membuat Awa tersenyum saat mengingat abang. Mungkin hal-hal ini terlihat biasa saja, tapi justru dari hal kecil seperti itulah rasa sayang sering tumbuh.</p>
+<div class="grid">
+<div class="reason"><b>♡ Cara abang menyapa</b><span>Sapaan kecil yang kadang bisa membuat hari Awa terasa lebih hangat.</span></div>
+<div class="reason"><b>♡ Perhatian sederhana</b><span>Ketika abang memastikan Awa sudah sampai atau mengingatkan untuk menjaga kesehatan.</span></div>
+<div class="reason"><b>♡ Cerita abang</b><span>Awa suka ketika abang berbagi cerita, bahkan tentang hal-hal kecil dari hari abang.</span></div>
+<div class="reason"><b>♡ Usaha abang</b><span>Awa melihat bahwa abang sedang berjuang, dan Awa menghargai langkah-langkah itu.</span></div>
+<div class="reason"><b>♡ Sisi lucu abang</b><span>Candaan dan obrolan receh yang membuat suasana jadi lebih ringan.</span></div>
+<div class="reason"><b>♡ Waktu bersama</b><span>Saat kita bisa ngobrol, tertawa, atau sekadar saling menemani dari jauh.</span></div>
 </div>
+<p>Dan masih banyak hal lain yang mungkin belum sempat Awa tulis. Kadang Awa suka menemukan alasan baru untuk tersenyum hanya dari satu pesan sederhana dari abang.</p>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">04 — WHEN YOU ARE TIRED</span>
+<h2>Untuk abang yang sedang lelah</h2>
+<p>Sayang, kalau hari ini terasa berat, Awa ingin sayang tahu bahwa sayang nggak harus memaksakan diri terlihat baik-baik saja setiap waktu. Awa tahu ada hari ketika badan terasa capek, pikiran penuh, mata ingin terpejam, tetapi masih ada banyak hal yang harus diselesaikan.</p>
+<p>Awa mungkin nggak bisa berada tepat di samping abang untuk membantu semuanya. Awa juga nggak selalu tahu seberapa berat hari yang sedang abang jalani. Tapi Awa mau belajar mendengarkan, mau memberi ruang untuk abang bercerita, dan mau menemani sebisanya.</p>
+<p>Jangan lupa makan, ya. Minum air yang cukup. Kalau ada kesempatan untuk duduk sebentar, istirahatlah. Kalau tubuh sudah meminta tidur, jangan merasa bersalah karena harus berhenti sejenak. Istirahat bukan berarti menyerah. Abang tetap seseorang yang rajin berusaha meskipun mengambil waktu untuk menjaga diri sendiri.</p>
+<p>Kalau ada sesuatu yang belum berhasil hari ini, bukan berarti semuanya sia-sia. Besok masih ada kesempatan untuk mencoba lagi. Pelan-pelan saja, sayang. Nggak semua hal harus selesai dalam satu hari.</p>
+<div class="quote">“Awa bangga sama usaha abang. Tapi Awa juga ingin abang menjaga orang yang sedang berusaha itu: diri abang sendiri.”</div>
+<p>Awa nggak cuma ingin mendengar cerita abang saat semuanya menyenangkan. Kalau abang sedang sedih, kecewa, atau butuh tempat untuk mengeluarkan isi pikiran, abang juga boleh cerita. Nggak perlu menyusun kata-kata yang sempurna.</p>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">05 — OPEN WHEN...</span>
+<h2>Buka surat ini saat abang membutuhkannya</h2>
+<p>Pilih satu surat sesuai suasana hati abang. Baca pelan-pelan, ya. 🩵</p>
+<div class="letter-list">
+<div><button class="letter-btn" onclick="toggleLetter(0)">🌧️ Saat sayang sedang sedih <small>ada kata-kata kecil untuk menguatkan sayang</small></button><div class="letter-content" id="letter0"><p>Sayang, nggak apa-apa kalau hari ini abang merasa sedih. Nggak semua perasaan harus langsung dibereskan. Kadang kita hanya perlu mengaku bahwa hari ini memang berat. Jangan merasa harus menyembunyikan semuanya. Ambil napas pelan-pelan, beri diri abang waktu, dan ingat bahwa satu hari yang buruk nggak menentukan seluruh hidup abang. Awa berharap abang bisa lebih lembut kepada diri sendiri. sayang juga pantas dipahami, didengarkan, dan disayangi.</p></div></div>
+<div><button class="letter-btn" onclick="toggleLetter(1)">🌙 Saat sayang merasa sendirian <small>ingat, abang nggak harus menanggung semuanya sendiri</small></button><div class="letter-content" id="letter1"><p>Mungkin ada hal yang sulit abang ceritakan. Mungkin juga ada saat ketika abang merasa orang lain nggak benar-benar mengerti. Kalau begitu, semoga abang ingat bahwa meminta ditemani bukan tanda kelemahan. Awa ingin menjadi seseorang yang bisa abang ajak bicara dengan nyaman. Kita mungkin berjauhan, tapi perhatian tetap bisa dikirim lewat kata, waktu, dan kesediaan untuk saling mendengarkan.</p></div></div>
+<div><button class="letter-btn" onclick="toggleLetter(2)">☀️ Saat sayang berhasil melewati hari berat <small>Awa ingin ikut merayakan langkah kecil sayang</small></button><div class="letter-content" id="letter2"><p>YEAY, abang berhasil melewati satu hari lagi! Mungkin orang lain nggak tahu apa saja yang abang hadapi hari ini, tapi Awa ingin abang sendiri mengakui usaha itu. Nggak harus menunggu pencapaian besar untuk merasa bangga. Bisa bangun, mencoba lagi, menyelesaikan tanggung jawab, dan tetap bertahan juga merupakan hal yang layak dirayakan. Awa ikut senang untuk abang.</p></div></div>
+<div><button class="letter-btn" onclick="toggleLetter(3)">💭 Saat sayang meragukan diri sendiri <small>surat kecil tentang proses dan keberanian</small></button><div class="letter-content" id="letter3"><p>Jangan ukur seluruh kemampuan abang dari satu kegagalan atau satu masa sulit. Abang sedang menjalani proses, dan proses setiap orang berbeda. Boleh mengevaluasi diri, boleh memperbaiki langkah, tapi jangan terus-menerus menghukum diri sendiri. Awa berharap sayang tetap percaya bahwa usaha yang dilakukan dengan sabar bisa membawa sayang semakin dekat pada hal-hal baik.</p></div></div>
+<div><button class="letter-btn" onclick="toggleLetter(4)">🩵 Saat sayang kangen Awa <small>sedikit peluk dari jauh</small></button><div class="letter-content" id="letter4"><p>Kalau sayang lagi kangen, bayangkan Awa lagi senyum membaca pesan dari sayang. Semoga jarak ini bukan hanya membuat kita menghitung hari, tetapi juga mengajarkan kita untuk menghargai waktu bersama. Suatu saat nanti, semoga kita nggak perlu lagi membayangkan bagaimana rasanya bertemu. Untuk sekarang, kirim peluk jauh dulu. Peluk yang lamaaa. 🤍</p></div></div>
 </div>
-<footer>Made with love, khusus untuk Bang Iki ♡</footer>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">06 — I SEE YOUR EFFORT</span>
+<h2>Awa melihat perjuangan abang</h2>
+<p>Sayang, Awa tahu ada tanggung jawab yang harus abang jalani. Ada pekerjaan yang menguras tenaga, ada tuntutan yang mungkin datang bertubi-tubi, ada rencana yang ingin abang wujudkan, dan ada hal-hal yang mungkin abang simpan sendiri supaya tetap bisa menjalani hari.</p>
+<p>Awa nggak mau menganggap semua itu mudah. Awa juga nggak ingin hanya menyuruh abang kuat tanpa mencoba memahami bahwa menjadi kuat terus-menerus itu melelahkan. Kalau hari ini abang merasa kewalahan, perasaan itu valid. Abang boleh mengeluh. Abang boleh bilang capek. Abang boleh butuh jeda.</p>
+<p>Awa menghargai ketika abang tetap berusaha menyempatkan waktu untuk memberi kabar di tengah kesibukan. Tapi Awa juga ingin hubungan ini menjadi tempat yang membuat kita bisa saling jujur, bukan tempat yang menambah beban. Kita sama-sama belajar memahami keadaan satu sama lain, ya.</p>
+<p>Semoga setiap usaha abang menemukan jalannya. Semoga pekerjaan sayang dimudahkan, rezeki sayang dilancarkan, tubuh abang diberi kesehatan, dan hati abang diberi ketenangan. Kalau hasilnya belum terlihat sekarang, semoga abang nggak kehilangan semangat untuk melangkah sedikit demi sedikit.</p>
+<div class="quote">Awa nggak menuntut abang selalu punya segalanya. Awa ingin kita terus belajar hadir, saling menghargai, dan bertumbuh dengan jujur.</div>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">07 — THINGS I WISH FOR YOU</span>
+<h2>Doa-doa kecil Awa untuk abang</h2>
+<p>Ada banyak hal baik yang Awa harapkan untuk sayang. Mungkin nggak semuanya bisa Awa wujudkan, tapi Awa selalu berharap abang mendapatkan kehidupan yang lebih ringan dan penuh kebaikan.</p>
+<p>Semoga abang selalu diberi kesehatan, terutama di hari-hari ketika pekerjaan terasa padat. Semoga abang punya cukup waktu untuk tidur dan makan dengan baik. Semoga orang-orang yang abang temui membawa kebaikan, bukan hanya tuntutan.</p>
+<p>Semoga langkah abang dalam mencari rezeki dimudahkan. Semoga setiap rencana yang baik diberi jalan, setiap kesulitan diberi penyelesaian, dan setiap usaha yang tulus membawa hasil yang membahagiakan.</p>
+<p>Semoga abang dikelilingi orang-orang yang menghargai kerja keras sayang. Semoga abang nggak merasa harus membuktikan nilai diri dengan mengorbankan kesehatan dan ketenangan sendiri.</p>
+<p>Dan semoga di tengah semua kesibukan, abang tetap punya waktu untuk hal-hal yang membuat abang bahagia. Awa ingin abang punya hidup yang bukan hanya penuh kewajiban, tapi juga penuh alasan untuk tersenyum.</p>
+<div class="center" style="font-size:28px;margin-top:20px">🤲🏻 🩵 ✨</div>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">08 — OUR LITTLE DREAM</span>
+<h2>Tentang hari ketika kita bertemu</h2>
+<p>Ada satu hal yang terasa istimewa ketika membayangkan suatu hari nanti kita bisa bertemu secara langsung. Setelah sekian banyak percakapan, suara, cerita, dan waktu yang kita bagi dari kejauhan, Awa berharap ada hari ketika semuanya terasa lebih nyata.</p>
+<p>Awa membayangkan momen sederhana: akhirnya bisa menyapa tanpa layar, duduk berdekatan, mendengar cerita sambil melihat ekspresi satu sama lain, lalu tertawa karena mungkin kita sama-sama gugup. Nggak harus menjadi hari yang mewah. Buat Awa, kesempatan untuk menghabiskan waktu bersama saja sudah menjadi sesuatu yang berharga.</p>
+<p>Mungkin perjalanan menuju hari itu membutuhkan waktu, persiapan, dan kesabaran. Jadi mari kita jalani dengan langkah yang baik. Kita tetap perlu menjaga kehidupan masing-masing, menyelesaikan tanggung jawab, dan membangun hubungan yang sehat. Semoga saat waktunya tiba, kita datang dengan hati yang siap dan penuh rasa syukur.</p>
+<p>Untuk sekarang, simpan dulu mimpi kecil itu. Semoga suatu hari nanti kita bisa mengenang halaman ini sambil berkata, “akhirnya kita sampai juga di hari itu.”</p>
+<div class="quote">Sampai hari itu tiba, mari saling menjaga dari tempat kita masing-masing.</div>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">09 — A PROMISE TO KEEP LEARNING</span>
+<h2>Kita nggak harus sempurna</h2>
+<p>Awa tahu hubungan bukan hanya tentang kata-kata manis. Ada hari ketika kita sama-sama lelah, salah paham, berbeda pendapat, atau belum tahu cara menyampaikan sesuatu dengan baik. Awa nggak berharap kita nggak pernah punya masalah. Awa berharap ketika masalah datang, kita mau menghadapinya dengan komunikasi dan rasa hormat.</p>
+<p>Awa ingin kita belajar mendengarkan tanpa buru-buru menghakimi. Belajar menjelaskan perasaan tanpa saling menyakiti. Belajar meminta maaf ketika memang salah, dan belajar memperbaiki sesuatu lewat tindakan, bukan hanya janji.</p>
+<p>Awa juga ingin kita tetap punya ruang untuk menjadi diri sendiri. Punya waktu istirahat, pekerjaan, keluarga, teman, dan hal-hal yang penting bagi masing-masing. Menyayangi seseorang bukan berarti harus kehilangan diri sendiri. Justru semoga kita bisa saling mendukung untuk tumbuh menjadi pribadi yang lebih baik.</p>
+<p>Kalau ada yang mengganjal, semoga kita memilih untuk membicarakannya. Kalau salah satu sedang butuh waktu, semoga kita bisa mengatakannya dengan jelas. Awa ingin rasa aman dibangun bersama, sedikit demi sedikit, melalui hal-hal yang nyata.</p>
+<p>Terima kasih kalau abang juga mau belajar bersama Awa. Kita pelan-pelan, ya sayang.</p>
+</div></section>
+
+<section class="chapter"><div class="paper">
+<span class="number">10 — ONE LAST LETTER</span>
+<h2>Surat terakhir untuk sayangku</h2>
+<p>Sayangku, kalau abang sudah membaca sampai bagian ini, Awa mau bilang terima kasih. Terima kasih sudah meluangkan waktu untuk membaca kata-kata yang Awa susun. Mungkin ada kalimat yang sederhana, mungkin ada bagian yang membuat abang tersenyum, dan mungkin ada juga yang membuat abang berpikir sebentar.</p>
+<p>Awa cuma ingin abang tahu bahwa abang punya tempat dalam cerita Awa. Awa menghargai momen-momen baik yang sudah kita lewati, obrolan kecil yang menemani hari, candaan yang membuat tertawa, dan kesempatan untuk saling mengenal lebih jauh.</p>
+<p>Kalau suatu saat abang merasa hari-hari berjalan terlalu cepat, semoga abang ingat untuk berhenti sebentar dan melihat sejauh apa abang sudah melangkah. Jangan lupa memberi apresiasi pada diri sendiri. Awa ingin abang bahagia bukan hanya ketika semua rencana berhasil, tapi juga selama perjalanan menuju ke sana.</p>
+<p>Awa nggak bisa menjanjikan bahwa setiap hari akan selalu mudah. Tapi Awa berharap kita bisa terus memilih kejujuran, perhatian, kesabaran, dan komunikasi. Semoga kita bisa saling menjadi tempat bercerita yang nyaman, tanpa harus berpura-pura selalu baik-baik saja.</p>
+<p>Terima kasih sudah menjadi bagian dari hari-hari Awa, sayang. Jaga kesehatan, jangan lupa makan, jangan terlalu keras sama diri sendiri, dan tetap sisakan sedikit waktu untuk tersenyum.</p>
+<div class="divider">♡ ✧ ♡</div>
+<p class="center" style="font-size:22px"><b>With all the love,</b></p>
+<p class="center" style="font-size:25px;color:#47769e"><b>Awa 🩵</b></p>
+<div class="center"><button onclick="revealSecret()">Buka pesan rahasia terakhir ✨</button></div>
+<div id="secret" class="letter-content final" style="margin-top:20px">
+<h3>One more thing...</h3>
+<p>Kalau hari ini belum ada yang bilang, Awa mau bilang: abang sudah berusaha sejauh ini, dan itu berarti. Semoga malam abang tenang, hari esok lebih ringan, dan selalu ada hal baik yang menunggu di depan.</p>
+<p><b>You are appreciated. You are important. You deserve good things. 🩵</b></p>
+<p>Peluk jauh paling besar dari Awa. 🤍</p>
 </div>
+</div></section>
+</main>
+<footer>
+Made with love, just for Sayangku ♡<br>
+A little blue universe by Awa
+</footer>
 <script>
-function showLove(){
- document.getElementById("surprise").style.display="block";
+function toggleLetter(n){
+ const el=document.getElementById('letter'+n);
+ el.classList.toggle('open');
+}
+function revealSecret(){
+ const el=document.getElementById('secret');
+ el.classList.add('open');
+ el.scrollIntoView({behavior:'smooth',block:'center'});
 }
 </script>
 </body>
